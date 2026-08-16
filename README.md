@@ -78,13 +78,27 @@ periodic repetition and create locally unique landmarks.
 3. Weighted combination of edge match + raw pixel match
 4. Row profile similarity verification
 5. Pick best candidate closest to search image centre
+6. Histogram equalization (grayscale only) to fix gamma mismatch
+7. Green channel weighting (RGB: 50% gray + 50% green channel)
 
-**Results on 50 pairs:**
-- Mean error: 0.72px
+**Results on 50 pairs (30 Grayscale SEM + 20 RGB Optical):**
+
+Grayscale SEM (Primary Task):
+- Mean error: 0.78px
 - Pass rate @5px: 100%
 - Pass rate @2px: 100%
-- Pass rate @1px: 86%
-- Mean runtime: ~1100ms/pair
+- Pass rate @1px: 80%
+
+RGB Optical (Bonus Extension):
+- Mean error: 40.81px
+- Median error: 1.21px
+- Pass rate @5px: 85%
+- Pass rate @2px: 85%
+
+Combined (50 pairs):
+- Pass rate @5px: 94%
+- Pass rate @2px: 94%
+- Mean runtime: ~950ms/pair
 
 ---
 
@@ -92,8 +106,8 @@ periodic repetition and create locally unique landmarks.
 
 | Parameter | Value |
 |---|---|
-| Total pairs | 50 |
-| Noise: low / medium / high | 10 / 20 / 20 pairs |
+| Total pairs | 50 (30 grayscale + 20 RGB) |
+| Noise: low / medium / high | GS: 5/15/10 — RGB: 5/10/5 |
 | Image size | 1000×1000 pixels, grayscale |
 | Scale ratio | 10:1 nominal |
 | Rotation | 0° (robustness tested at ±1–2°) |
